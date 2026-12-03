@@ -3,3 +3,6 @@
 apm_modules/
 
 .idea
+
+# APM-deployed skills (rebuilt from apm.lock.yaml by `apm install`)
+.agents/
