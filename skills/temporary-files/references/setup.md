@@ -22,6 +22,9 @@ temporary:       # places for temporary files; each must also be a line in `.git
 Requires [uv](https://docs.astral.sh/uv/), [pre-commit](https://pre-commit.com/#installation), &
 [APM](https://github.com/microsoft/apm) with a committed `apm.lock.yaml`. Installed skills are not committed.
 
+Move any other hook manager (e.g. a `core.hooksPath` folder) into `.pre-commit-config.yaml` as local hooks,
+& run `pre-commit run --all-files` in CI.
+
 Merge into `.pre-commit-config.yaml`, pointing the two paths at the installed skill:
 
 ```yaml
