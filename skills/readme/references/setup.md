@@ -12,8 +12,10 @@ If the project has a `README.md` or similar, first read it & reuse what answers 
 
 ## Pre-commit Hooks
 
-Requires [uv](https://docs.astral.sh/uv/) & [pre-commit](https://pre-commit.com/#installation).
-Merge into `.pre-commit-config.yaml`, pointing both paths at the installed skill:
+Requires [uv](https://docs.astral.sh/uv/), [pre-commit](https://pre-commit.com/#installation), &
+[APM](https://github.com/microsoft/apm) with a committed `apm.lock.yaml`. Installed skills are not committed.
+
+Merge into `.pre-commit-config.yaml`, pointing the path at the installed skill:
 
 ```yaml
 repos:
@@ -25,15 +27,19 @@ repos:
         language: system
         always_run: true
         pass_filenames: false
-      - id: readme-scripts-locked
-        name: Block edits to the readme standard
-        entry: Readme standard scripts are locked. Skip only for an install, upgrade, or edit the user explicitly asked for (SKIP=readme-scripts-locked)
-        language: fail
-        files: ^\.agents/skills/readme/scripts/
+      - id: skills-unmodified
+        name: Check installed skills are unmodified
+        entry: apm audit --ci
+        language: system
+        always_run: true
+        pass_filenames: false
 ```
+
+`skills-unmodified` is shared across skills; add it once.
 
 | Command | Purpose |
 | --- | --- |
 | `pre-commit install` | Enable the hooks |
 | `pre-commit run readme-valid --all-files` | Run the readme check by hand |
-| `SKIP=readme-scripts-locked git commit` | Commit a skill install, upgrade, or edit the user explicitly asked for |
+| `apm install` | Install the skills after cloning |
+| `rm -r <skill folder> && apm install` | Restore a skill which `skills-unmodified` reports as modified |

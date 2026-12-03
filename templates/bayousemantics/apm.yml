@@ -1,0 +1,21 @@
+name: <project-name>
+version: 0.1.0
+description: <project-description>
+author: Bayou Semantics LLC
+targets:
+  - codex
+  - claude
+dependencies:
+  apm:
+    - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage#main
+    - bayousemantics/bs-skills/skills/readme
+    - bayousemantics/bs-skills/skills/temporary-files
+    - bayousemantics/bs-skills/skills/git-preferences
+    - bayousemantics/bs-skills/skills/directory-creation
+    - bayousemantics/bs-skills/skills/python-preferences
+    - bayousemantics/bs-skills/skills/graphviz-contract
+    - bayousemantics/bs-skills/skills/over-engineering
+    - bayousemantics/bs-skills/skills/cruft-removal
+  mcp: []
+includes: auto
+scripts: {}
