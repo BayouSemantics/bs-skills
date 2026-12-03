@@ -19,8 +19,10 @@ temporary:       # places for temporary files; each must also be a line in `.git
 
 ## Pre-commit Hooks
 
-Requires [uv](https://docs.astral.sh/uv/) & [pre-commit](https://pre-commit.com/#installation).
-Merge into `.pre-commit-config.yaml`, pointing the three paths at the installed skill:
+Requires [uv](https://docs.astral.sh/uv/), [pre-commit](https://pre-commit.com/#installation), &
+[APM](https://github.com/microsoft/apm) with a committed `apm.lock.yaml`. Installed skills are not committed.
+
+Merge into `.pre-commit-config.yaml`, pointing the two paths at the installed skill:
 
 ```yaml
 repos:
@@ -38,16 +40,20 @@ repos:
         language: system
         always_run: true
         pass_filenames: false
-      - id: temporary-files-scripts-locked
-        name: Block edits to the document checks
-        entry: Document check scripts are locked. Skip only for an install, upgrade, or edit the user explicitly asked for (SKIP=temporary-files-scripts-locked)
-        language: fail
-        files: ^\.agents/skills/temporary-files/scripts/
+      - id: skills-unmodified
+        name: Check installed skills are unmodified
+        entry: apm audit --ci
+        language: system
+        always_run: true
+        pass_filenames: false
 ```
+
+`skills-unmodified` is shared across skills; add it once.
 
 | Command | Purpose |
 | --- | --- |
 | `pre-commit install` | Enable the hooks |
 | `pre-commit run temporary-files-blocked --all-files` | Run the document check by hand |
 | `SKIP=approved-docs-locked git commit` | Commit a change to `temporary_files.yml` or an approved document the user explicitly authorized |
-| `SKIP=temporary-files-scripts-locked git commit` | Commit a skill install, upgrade, or edit the user explicitly asked for |
+| `apm install` | Install the skills after cloning |
+| `rm -r <skill folder> && apm install` | Restore a skill which `skills-unmodified` reports as modified |

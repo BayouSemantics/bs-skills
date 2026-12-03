@@ -1,11 +1,15 @@
 # Repo Setup
 
-When creating a new repo:
+## Default Branch Naming
 
-- Set default branch to `master` (not `main`) unless asked otherwise.
-- Add `.worktrees` to `.gitignore`
+Set default branch to `master` (not `main`) unless asked otherwise.
 
-If a remote is set:
+## .gitignore
+
+- Check which languages & tools are being used and concat their .gitignore templates from https://github.com/github/gitignore
+- Add `.worktrees`, `.claude`, and `.agents` to `.gitignore`
+
+## Remote settings
 
 - use `gh` cli to configure branches to auto-delete after merge
 - configure squash merge as default
