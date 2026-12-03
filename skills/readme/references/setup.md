@@ -8,7 +8,7 @@
 
 ## Existing Readmes
 
-If the project has a `README.md` or similar, first read it & reuse what answers a `README.yml` field.
+If a project has pre-existing `README.md` files or similar, follow the [migration-guide](migration-guide.md)
 
 ## Pre-commit Hooks
 
