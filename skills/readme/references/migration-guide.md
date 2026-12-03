@@ -12,3 +12,6 @@ Most lower level libraries and packages should not get one, but rather a `README
 
 Provide the user with a table of `README.md` files you find and suggested action: DELETE, MIGRATE TO .yml,
 MOVE TO TEMPORARY FILE LOCATION.
+
+DO NOT move documentation to code comments. This pattern is banned unless the user explicitly
+approves a specific instance.
