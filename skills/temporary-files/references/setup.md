@@ -1,0 +1,53 @@
+# Setup
+
+1. Ask the user where temporary files may live (e.g. `.scratch/`); add each place to `.gitignore`
+2. Show the user the project's committed `.md` / `.mdx` files, grouped by folder; ask which are approved documentation
+3. Confirm with the user: delete the rest, or move them to a temporary place
+4. Write `temporary_files.yml` at the repo root
+5. Install the pre-commit hooks (below) & fix until the check passes
+
+## `temporary_files.yml`
+
+Entries use `.gitignore` pattern syntax.
+
+```yaml
+approved_docs:   # documentation the user approved; changes require user authorization
+  - README.md
+temporary:       # places for temporary files; each must also be a line in `.gitignore`
+  - .scratch/
+```
+
+## Pre-commit Hooks
+
+Requires [uv](https://docs.astral.sh/uv/) & [pre-commit](https://pre-commit.com/#installation).
+Merge into `.pre-commit-config.yaml`, pointing the three paths at the installed skill:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: temporary-files-blocked
+        name: Check documents are gated
+        entry: uv run .agents/skills/temporary-files/scripts/check_temporary_files.py check
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: approved-docs-locked
+        name: Block unauthorized changes to documents
+        entry: uv run .agents/skills/temporary-files/scripts/check_temporary_files.py locked
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: temporary-files-scripts-locked
+        name: Block edits to the document checks
+        entry: Document check scripts are locked. Skip only for an install, upgrade, or edit the user explicitly asked for (SKIP=temporary-files-scripts-locked)
+        language: fail
+        files: ^\.agents/skills/temporary-files/scripts/
+```
+
+| Command | Purpose |
+| --- | --- |
+| `pre-commit install` | Enable the hooks |
+| `pre-commit run temporary-files-blocked --all-files` | Run the document check by hand |
+| `SKIP=approved-docs-locked git commit` | Commit a change to `temporary_files.yml` or an approved document the user explicitly authorized |
+| `SKIP=temporary-files-scripts-locked git commit` | Commit a skill install, upgrade, or edit the user explicitly asked for |
