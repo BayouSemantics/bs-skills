@@ -15,6 +15,9 @@ If the project has a `README.md` or similar, first read it & reuse what answers 
 Requires [uv](https://docs.astral.sh/uv/), [pre-commit](https://pre-commit.com/#installation), &
 [APM](https://github.com/microsoft/apm) with a committed `apm.lock.yaml`. Installed skills are not committed.
 
+Move any other hook manager (e.g. a `core.hooksPath` folder) into `.pre-commit-config.yaml` as local hooks,
+& run `pre-commit run --all-files` in CI.
+
 Merge into `.pre-commit-config.yaml`, pointing the path at the installed skill:
 
 ```yaml
