@@ -42,6 +42,11 @@ One exception may be made to the above: where docstrings become part of an agent
 window and provide critical description and guidance, as in the case of tools (e.g. Langchain),
 more extended guidance is allowed.
 
+## Makefiles, Dockerfiles, YAML, etc.
+
+Minimal comments are allowed in these documents. But they should be no longer than 100 characters
+each and single-lined. Exceptions must be explicitly authorized by the user.
+
 ## Comment Cleanup
 
 When you find banned patterns, delete the comment entirely. In the rare case that the information
