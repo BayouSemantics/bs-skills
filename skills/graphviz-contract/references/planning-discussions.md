@@ -2,7 +2,7 @@
 
 During planning, create DOT/PNG drafts in `<repo-root>/tmp/graphviz-contracts/`, labeled
 "Proposed", and open them for discussion (see [Writing and Editing](writing-and-editing.md)).
-Drafts need no router entries, metadata, or checkpoints. Preserve the current diagram's layout and
+Drafts need no `diagrams.yml` entries or checkpoints. Preserve the current diagram's layout and
 resolution where practical. Subdue unchanged context; mark changes **[ADD]**, **[REMOVE]** (also dashed),
 or **[CHANGE]** with a brief explanation and legend. For extensive changes, show **Current** and **Proposed**
 side by side. Explain the behavioral change, rationale, and decision needed.

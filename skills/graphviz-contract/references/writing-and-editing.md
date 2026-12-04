@@ -9,7 +9,7 @@ Do not add a new diagram without obtaining the human PM's explicit approval firs
 ## Naming
 
 Use lowercase `<scope>-<subject>` names, e.g. `system-overview` or `api-request-flow`.
-Use the same basename for DOT, PNG, metadata, and the router's Name column.
+Use the same name for the DOT and PNG basenames and the `diagrams.yml` entry.
 Keep names stable; omit dates, versions, and ordering prefixes. For planning docs,
 use `-proposed`.
 

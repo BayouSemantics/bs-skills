@@ -23,13 +23,11 @@ Diagram contracts are stored in this directory layout:
 ```
 docs/
 └── graphviz-contracts/
-    ├── DIAGRAMS.md         # router file
+    ├── diagrams.yml        # diagram index: descriptions, covered paths, checkpoints
     ├── dot/
     │   └── {diagram}.dot   # diagram source code
-    ├── png/
-    │   └── {diagram}.png   # rendered diagram (gitignored)
-    └── metadata/
-        └── {diagram}.json  # diagram metadata
+    └── png/
+        └── {diagram}.png   # rendered diagram (gitignored)
 ```
 
 ## Writing and Editing
