@@ -16,6 +16,7 @@ dependencies:
     - bayousemantics/bs-skills/skills/graphviz-contract
     - bayousemantics/bs-skills/skills/over-engineering
     - bayousemantics/bs-skills/skills/cruft-removal
+    - bayousemantics/bs-skills/skills/banned-comments
   mcp: []
 includes: auto
 scripts: {}
