@@ -1,0 +1,20 @@
+[project]
+name = "bs-graphviz-contract"
+version = "0.1.0"
+description = "Type definitions and checks for Graphviz diagram contracts"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.11,<3", "pyyaml>=6,<7"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
