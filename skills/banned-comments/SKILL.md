@@ -7,7 +7,7 @@ metadata:
 
 # Banned Code Comments
 
-Most code comments are banned, regardless of the library. 
+Most code comments are banned, regardless of the library.
 
 The following types of comments are especially BANNED:
 
@@ -24,14 +24,14 @@ The following types of comments are especially BANNED:
 - Comments inside `__init__` or other package indexes that list their submodules
 
 The rule is: Let the code speak for itself. Use descriptive class, function, and variable names.
-Write clear code that is self-documenting and simple. Policies, planning, and history is never put into
-code comments. 
+Write clear code that is self-documenting and simple. Policies, planning, and history are never put into
+code comments.
 
 **Comments should be very rare and a comment should have strong justification for being there!**
 
 ## Docstrings
 
-Writing good docstrings is a normal part of code development and are allowed, with restraint.
+Writing good docstrings is a normal part of code development and is allowed, with restraint.
 Docstrings should be very brief and descriptive. They should never contain any of the
 banned patterns above. Docstrings may contain parameter definitions, but these must always be
 kept succinct and descriptive.
@@ -45,6 +45,6 @@ is worth preserving, you may ask the user where to store the new information per
 
 ## Comment Audit
 
-If asked to audit a codebase for banned comments, fan out subagents. Confirm their findings.
-And provide the user with a table of proposed deletions and which banned pattern they follow.
+If asked to audit a codebase for banned comments, fan out subagents. Confirm their findings
+and provide the user with a table of proposed deletions and which banned pattern they follow.
 Upon user approval, delete the banned comments.
