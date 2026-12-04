@@ -11,6 +11,7 @@ The checkpoint script also requires Python 3.9+ and Git.
 ## Directory Setup
 
 Set up the `docs/graphviz-contracts` dir and the `DIAGRAMS.md`, `dot/`, `png/`, `metadata/` children.
+Add `docs/graphviz-contracts/png/` to the repository's `.gitignore`; PNGs are local renders of the DOT sources.
 
 Before writing `DIAGRAMS.md`, read [Standard File Format](formats.md).
 
@@ -26,7 +27,7 @@ Incorporate their feedback and agree on the plan before initializing diagrams.
 Create each diagram's DOT source and render and visually review its PNG, following
 [Writing and Editing](writing-and-editing.md). For each diagram, create metadata with its covered `paths`,
 then follow the staging and checkpoint workflow in [Diagram Syncing](diagram-syncing.md). Stage
-the diagrams, metadata, and router, and run `check` until all health checks pass: naming, router
+the DOT sources, metadata, and router, and run `check` until all health checks pass: naming, router
 entries, matching files, coverage paths, and checkpoints. For an existing contract directory,
 review and complete the existing artifacts.
 
