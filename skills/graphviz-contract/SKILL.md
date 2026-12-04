@@ -27,7 +27,7 @@ docs/
     ├── dot/
     │   └── {diagram}.dot   # diagram source code
     ├── png/
-    │   └── {diagram}.png   # rendered diagram
+    │   └── {diagram}.png   # rendered diagram (gitignored)
     └── metadata/
         └── {diagram}.json  # diagram metadata
 ```
@@ -48,6 +48,8 @@ more detailed.
 As the engineer, never rely solely on diagrams to understand the codebase.
 
 Open relevant graph PNGs when answering human queries and use it as a teaching aid.
+If changes were made, render a PNG from its DOT source before opening it:
+`dot -Tpng docs/graphviz-contracts/dot/<diagram>.dot -o docs/graphviz-contracts/png/<diagram>.png`.
 On Mac, use `open -a Preview <graph>.png`; pass multiple PNG paths to open related graphs together.
 Explain the parts that answer the human's query.
 

@@ -177,8 +177,7 @@ def check_router_names(root: Path, files: dict[str, IndexFile], names: set[str])
 
 def check(root: Path, files: dict[str, IndexFile], diagrams: list[Diagram]) -> int:
     failures: list[str] = []
-    kinds = {"DOT source": ("dot/", ".dot"), "PNG render": ("png/", ".png"),
-             "metadata": ("metadata/", ".json")}
+    kinds = {"DOT source": ("dot/", ".dot"), "metadata": ("metadata/", ".json")}
     names_by_kind: dict[str, set[str]] = {}
     for kind, (directory, extension) in kinds.items():
         prefix = CONTRACT_DIR + directory

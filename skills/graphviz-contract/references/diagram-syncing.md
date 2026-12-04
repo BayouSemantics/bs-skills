@@ -15,10 +15,10 @@ Git's staged snapshot; unstaged edits are excluded.
 
 Stage the intended source changes and metadata before finding affected diagrams. Review each
 affected diagram at its resolution level, update its DOT and PNG if needed, then run `checkpoint`
-for that diagram. Stage the resulting metadata, diagrams, and router changes before running `check`.
+for that diagram. Stage the resulting metadata, DOT sources, and router changes before running `check`.
 Naming checks enforce lowercase scope-subject syntax and reject numeric date/order tokens and
 `vN` version tokens. Names must match across diagram files and router entries. Descriptive naming,
-diagram accuracy, PNG freshness, and router descriptions require agent review.
+diagram accuracy and router descriptions require agent review.
 
 ## When to Change the Diagram?
 

@@ -21,7 +21,6 @@ class ContractIntegrationTests(unittest.TestCase):
         self.write("src/api/a.py", "original\n")
         self.write("src/config.py", "config\n")
         self.write("docs/graphviz-contracts/dot/api-request-flow.dot", "digraph {}\n")
-        self.write("docs/graphviz-contracts/png/api-request-flow.png", "rendered\n")
         self.metadata = "docs/graphviz-contracts/metadata/api-request-flow.json"
         self.write(self.metadata, json.dumps({"paths": ["src/api/", "src/config.py"]}))
         self.write_router("api-request-flow")
@@ -48,7 +47,7 @@ class ContractIntegrationTests(unittest.TestCase):
         self.write("docs/graphviz-contracts/DIAGRAMS.md", "| Name | Description |\n| --- | --- |\n" + rows)
 
     def rename_diagram(self, old: str, new: str) -> None:
-        for directory, extension in (("dot", "dot"), ("png", "png"), ("metadata", "json")):
+        for directory, extension in (("dot", "dot"), ("metadata", "json")):
             prefix = f"docs/graphviz-contracts/{directory}/"
             self.git("mv", prefix + old + "." + extension, prefix + new + "." + extension)
         self.write_router(new)
@@ -115,7 +114,7 @@ class ContractIntegrationTests(unittest.TestCase):
         self.assertIn("use lowercase .dot extension", result.stderr)
 
     def test_checks_orphaned_and_nested_diagram_names(self):
-        for filename in ("dot/Bad_Name.dot", "png/Bad_Name.png", "dot/nested/api-flow.dot"):
+        for filename in ("dot/Bad_Name.dot", "dot/nested/api-flow.dot"):
             with self.subTest(filename=filename):
                 path = "docs/graphviz-contracts/" + filename
                 self.write(path, "draft")
@@ -208,18 +207,20 @@ class ContractIntegrationTests(unittest.TestCase):
         self.write("docs/graphviz-contracts/dot/system-overview.dot", "digraph {}\n")
         self.git("add", "docs/graphviz-contracts/dot/system-overview.dot")
         result = self.run_script("check", expected=1)
-        self.assertIn("system-overview: missing PNG render", result.stderr)
         self.assertIn("system-overview: missing metadata", result.stderr)
         self.git("rm", self.metadata)
         result = self.run_script("check", expected=1)
         self.assertIn("api-request-flow: missing metadata", result.stderr)
 
-    def test_detects_metadata_without_source_or_render(self):
+    def test_detects_metadata_without_source(self):
         self.git("rm", "docs/graphviz-contracts/dot/api-request-flow.dot")
-        self.git("rm", "docs/graphviz-contracts/png/api-request-flow.png")
         result = self.run_script("check", expected=1)
         self.assertIn("api-request-flow: missing DOT source", result.stderr)
-        self.assertIn("api-request-flow: missing PNG render", result.stderr)
+
+    def test_ignores_png_renders(self):
+        self.write("docs/graphviz-contracts/png/Bad_Name.png", "rendered\n")
+        self.git("add", "-f", "docs/graphviz-contracts/png/Bad_Name.png")
+        self.run_script("check", expected=0)
 
     def test_detects_coverage_paths_without_staged_files(self):
         self.write(self.metadata, json.dumps({"paths": ["src/missing.ts", "src/empty/"]}))
@@ -231,11 +232,11 @@ class ContractIntegrationTests(unittest.TestCase):
         self.assertIn("coverage path matches no staged files: src/empty/", result.stderr)
 
     def test_diagram_health_reads_staging_area(self):
-        (self.root / "docs/graphviz-contracts/png/api-request-flow.png").unlink()
+        (self.root / "docs/graphviz-contracts/dot/api-request-flow.dot").unlink()
         self.run_script("check", expected=0)
         self.git("add", "-u")
         result = self.run_script("check", expected=1)
-        self.assertIn("api-request-flow: missing PNG render", result.stderr)
+        self.assertIn("api-request-flow: missing DOT source", result.stderr)
 
 
 if __name__ == "__main__":
