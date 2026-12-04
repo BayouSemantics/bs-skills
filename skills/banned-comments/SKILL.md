@@ -38,6 +38,10 @@ kept succinct and descriptive.
 
 Module strings must be kept to single line descriptions unless there is explicit user approval otherwise.
 
+One exception may be made to the above: where docstrings become part of an agent's context
+window and provide critical description and guidance, as in the case of tools (e.g. Langchain),
+more extended guidance is allowed.
+
 ## Comment Cleanup
 
 When you find banned patterns, delete the comment entirely. In the rare case that the information
